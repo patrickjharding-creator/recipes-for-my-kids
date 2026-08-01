@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const peopleList = ['pam', 'penny', 'pippa', 'patrick'];
+  return peopleList.map(person => ({ params: { person } }));
+}
+
+const { person } = Astro.params;
+const displayName = person.charAt(0).toUpperCase() + person.slice(1);
+
+const recipes = (await getCollection('recipe', ({ data }) =>
+  !data.draft && data.people.map(p => p.toLowerCase()).includes(person)
+)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const stories = (await getCollection('story', ({ data }) =>
+  !data.draft && data.people.map(p => p.toLowerCase()).includes(person)
+)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const all = [
+  ...recipes.map(r => ({ ...r, type: 'recipe' as const, href: `/recipes/${r.slug}/` })),
+  ...stories.map(s => ({ ...s, type: 'story' as const, href: `/stories/${s.slug}/` })),
+].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title={displayName}>
+  <div class="person-page">
+    <div class="container">
+      <h1 class="person-page__title">{displayName}</h1>
+      <p class="person-page__count">{all.length} {all.length === 1 ? 'entry' : 'entries'}</p>
+      <div class="person-grid">
+        {all.map(entry => (
+          <ContentCard
+            title={entry.data.title}
+            href={entry.href}
+            date={entry.data.date}
+            type={entry.type}
+            heroImage={entry.data.heroImage}
+            people={entry.data.people}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.person-page { padding-block: var(--space-16); }
+.person-page__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: normal;
+  margin-bottom: var(--space-2);
+}
+.person-page__count {
+  color: var(--colour-text-muted);
+  margin-bottom: var(--space-12);
+}
+.person-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+</style>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search">
+  <div class="search-page">
+    <div class="container--narrow">
+      <h1 class="search-page__title">Search</h1>
+      <div id="search"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script src="/pagefind/pagefind-ui.js" is:inline></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      excerptLength: 30,
+    });
+  });
+</script>
+
+<style>
+.search-page { padding-block: var(--space-16); }
+.search-page__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: normal;
+  margin-bottom: var(--space-10);
+}
+
+:global(.pagefind-ui) {
+  --pagefind-ui-scale: 1;
+  --pagefind-ui-primary: var(--colour-accent);
+  --pagefind-ui-text: var(--colour-text-primary);
+  --pagefind-ui-background: var(--colour-surface);
+  --pagefind-ui-border: var(--colour-border);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0.5rem;
+  --pagefind-ui-font: var(--font-sans);
+}
+</style>

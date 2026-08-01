@@ -1,0 +1,46 @@
+
+---
+
+## `CLAUDE_INITIAL_PROMPT.md`
+
+```markdown
+Read PROJECT_CONTEXT.md before beginning.
+
+I want to build this project from scratch.
+
+Act as the lead engineer and product designer for this project.
+
+Your first task is not to write code. First help me establish the implementation plan.
+
+Please:
+
+1. Review the project context.
+2. Propose the technical architecture.
+3. Propose the repository structure.
+4. Define the Astro application structure.
+5. Define the content collection schemas.
+6. Define the reusable components required.
+7. Define the development workflow.
+8. Identify any important technical decisions that should be made before implementation.
+
+Constraints:
+
+- Keep the architecture simple.
+- Prioritise longevity and maintainability.
+- Do not introduce unnecessary infrastructure.
+- Do not introduce a database unless there is a compelling reason.
+- Keep content separate from presentation.
+- Assume content will be generated from voice transcription and AI-assisted editing.
+- Design for many years of incremental additions.
+
+The first milestone should be a minimal working version that allows me to:
+
+- create a recipe entry
+- create a story entry
+- upload images
+- render beautiful pages
+- browse content
+- search content
+- deploy cheaply to AWS
+
+After presenting the plan, wait for my approval before generating code.

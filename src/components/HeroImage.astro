@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const { src, alt, title, subtitle } = Astro.props;
+---
+
+<figure class="hero">
+  <Image src={src} alt={alt} class="hero__image" widths={[400, 800, 1200, 1600]} sizes="100vw" />
+  {(title || subtitle) && (
+    <figcaption class="hero__caption">
+      {title && <h1 class="hero__title">{title}</h1>}
+      {subtitle && <p class="hero__subtitle">{subtitle}</p>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--colour-text-primary);
+}
+
+.hero__image {
+  width: 100%;
+  height: clamp(320px, 60vh, 600px);
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.hero__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-12) var(--space-8) var(--space-8);
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+  color: white;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+  font-weight: normal;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-2);
+}
+
+.hero__subtitle {
+  font-size: var(--text-lg);
+  opacity: 0.85;
+}
+</style>

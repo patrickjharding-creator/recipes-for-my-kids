@@ -1,0 +1,38 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import MetadataDisplay from '../components/MetadataDisplay.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  people?: string[];
+  tags?: string[];
+}
+
+const { title, date, people, tags } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="reflection-page">
+    <div class="container--narrow">
+      <h1 class="reflection-page__title">{title}</h1>
+      <MetadataDisplay date={date} people={people} tags={tags} />
+      <div class="reflection-page__content prose">
+        <slot />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.reflection-page { padding-block: var(--space-16); }
+.reflection-page__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: normal;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-8);
+}
+.reflection-page__content { margin-top: var(--space-10); }
+</style>

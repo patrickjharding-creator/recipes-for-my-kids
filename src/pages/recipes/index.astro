@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import { getCollection } from 'astro:content';
+
+const recipes = (await getCollection('recipe', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Recipes">
+  <div class="index-page">
+    <div class="container">
+      <h1 class="index-page__title">Recipes</h1>
+      <p class="index-page__description">Every recipe has a story.</p>
+      <div class="index-grid">
+        {recipes.map(recipe => (
+          <ContentCard
+            title={recipe.data.title}
+            href={`/recipes/${recipe.slug}/`}
+            date={recipe.data.date}
+            type="recipe"
+            heroImage={recipe.data.heroImage}
+            people={recipe.data.people}
+            excerpt={recipe.data.story}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.index-page { padding-block: var(--space-16); }
+.index-page__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: normal;
+  margin-bottom: var(--space-3);
+}
+.index-page__description {
+  color: var(--colour-text-secondary);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-12);
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+</style>

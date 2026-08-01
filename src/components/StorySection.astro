@@ -1,0 +1,29 @@
+---
+interface Props {
+  story?: string;
+}
+
+const { story } = Astro.props;
+---
+
+{story && (
+  <section class="story-section">
+    <p class="story-section__text">{story}</p>
+  </section>
+)}
+
+<style>
+.story-section {
+  border-left: 3px solid var(--colour-accent-light);
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.story-section__text {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: var(--leading-relaxed);
+  color: var(--colour-text-secondary);
+  font-style: italic;
+}
+</style>

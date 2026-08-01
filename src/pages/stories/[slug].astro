@@ -1,0 +1,27 @@
+---
+import StoryPage from '../../layouts/StoryPage.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('story', ({ data }) => !data.draft);
+  return stories.map(story => ({
+    params: { slug: story.slug },
+    props: { story },
+  }));
+}
+
+const { story } = Astro.props;
+const { Content } = await story.render();
+---
+
+<StoryPage
+  title={story.data.title}
+  date={story.data.date}
+  people={story.data.people}
+  place={story.data.place}
+  tags={story.data.tags}
+  heroImage={story.data.heroImage}
+  images={story.data.images}
+>
+  <Content />
+</StoryPage>

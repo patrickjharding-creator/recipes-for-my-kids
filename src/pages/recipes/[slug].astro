@@ -1,0 +1,34 @@
+---
+import RecipePage from '../../layouts/RecipePage.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipe', ({ data }) => !data.draft);
+  return recipes.map(recipe => ({
+    params: { slug: recipe.slug },
+    props: { recipe },
+  }));
+}
+
+const { recipe } = Astro.props;
+const { Content } = await recipe.render();
+---
+
+<RecipePage
+  title={recipe.data.title}
+  date={recipe.data.date}
+  story={recipe.data.story}
+  people={recipe.data.people}
+  place={recipe.data.place}
+  tags={recipe.data.tags}
+  heroImage={recipe.data.heroImage}
+  images={recipe.data.images}
+  servings={recipe.data.servings}
+  prepTime={recipe.data.prepTime}
+  cookTime={recipe.data.cookTime}
+  ingredients={recipe.data.ingredients}
+  method={recipe.data.method}
+  notes={recipe.data.notes}
+>
+  <Content />
+</RecipePage>

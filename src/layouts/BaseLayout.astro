@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description = 'Food, life and memory for my family.', ogImage } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+  <title>{title} — Recipes for My Kids</title>
+
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav">
+        <a href="/" class="site-logo">Recipes for My Kids</a>
+        <ul class="site-nav__links">
+          <li><a href="/recipes/">Recipes</a></li>
+          <li><a href="/stories/">Stories</a></li>
+          <li><a href="/reflections/">Reflections</a></li>
+          <li><a href="/search/">Search</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Made with love for Penny and Pippa.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+.site-header {
+  border-bottom: 1px solid var(--colour-border);
+  background: var(--colour-surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+  gap: var(--space-8);
+}
+
+.site-logo {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: normal;
+  color: var(--colour-text-primary);
+  white-space: nowrap;
+}
+
+.site-logo:hover { color: var(--colour-accent); }
+
+.site-nav__links {
+  list-style: none;
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.site-nav__links a {
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--colour-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.site-nav__links a:hover { color: var(--colour-accent); }
+
+.site-footer {
+  border-top: 1px solid var(--colour-border);
+  padding-block: var(--space-12);
+  color: var(--colour-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .site-logo { font-size: var(--text-lg); }
+  .site-nav__links { gap: var(--space-5); }
+}
+</style>

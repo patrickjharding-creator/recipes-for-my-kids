@@ -1,0 +1,24 @@
+---
+import ReflectionPage from '../../layouts/ReflectionPage.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const reflections = await getCollection('reflection', ({ data }) => !data.draft);
+  return reflections.map(reflection => ({
+    params: { slug: reflection.slug },
+    props: { reflection },
+  }));
+}
+
+const { reflection } = Astro.props;
+const { Content } = await reflection.render();
+---
+
+<ReflectionPage
+  title={reflection.data.title}
+  date={reflection.data.date}
+  people={reflection.data.people}
+  tags={reflection.data.tags}
+>
+  <Content />
+</ReflectionPage>

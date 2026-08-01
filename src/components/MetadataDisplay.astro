@@ -1,0 +1,128 @@
+---
+interface Props {
+  date: Date;
+  people?: string[];
+  place?: string;
+  tags?: string[];
+  prepTime?: number;
+  cookTime?: number;
+  servings?: number;
+}
+
+const { date, people = [], place, tags = [], prepTime, cookTime, servings } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('en-AU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<div class="metadata">
+  <time class="metadata__date" datetime={date.toISOString()}>{formattedDate}</time>
+
+  {people.length > 0 && (
+    <div class="metadata__group">
+      <span class="metadata__label">With</span>
+      <span class="metadata__chips">
+        {people.map(person => (
+          <a href={`/people/${person.toLowerCase()}/`} class="metadata__chip metadata__chip--person">{person}</a>
+        ))}
+      </span>
+    </div>
+  )}
+
+  {place && (
+    <div class="metadata__group">
+      <span class="metadata__label">Where</span>
+      <a href={`/places/${place.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}/`} class="metadata__chip">{place}</a>
+    </div>
+  )}
+
+  {(prepTime || cookTime || servings) && (
+    <div class="metadata__group metadata__recipe-meta">
+      {prepTime && <span class="metadata__stat"><strong>{prepTime}m</strong> prep</span>}
+      {cookTime && <span class="metadata__stat"><strong>{cookTime}m</strong> cook</span>}
+      {servings && <span class="metadata__stat"><strong>{servings}</strong> servings</span>}
+    </div>
+  )}
+
+  {tags.length > 0 && (
+    <div class="metadata__tags">
+      {tags.map(tag => (
+        <a href={`/tags/${tag.toLowerCase().replace(/\s+/g, '-')}/`} class="metadata__tag">#{tag}</a>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+.metadata {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--colour-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.metadata__date {
+  font-size: var(--text-base);
+  color: var(--colour-text-muted);
+  letter-spacing: var(--tracking-wide);
+}
+
+.metadata__group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.metadata__label {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  font-size: var(--text-xs);
+  color: var(--colour-text-muted);
+  min-width: 3rem;
+}
+
+.metadata__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.metadata__chip {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--colour-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.metadata__chip:hover {
+  border-color: var(--colour-accent);
+  color: var(--colour-accent);
+}
+
+.metadata__chip--person {
+  border-color: var(--colour-accent-light);
+  color: var(--colour-accent);
+}
+
+.metadata__recipe-meta {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.metadata__stat { color: var(--colour-text-secondary); }
+.metadata__stat strong { color: var(--colour-text-primary); font-weight: 600; }
+
+.metadata__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.metadata__tag {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--colour-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.metadata__tag:hover { color: var(--colour-accent); }
+</style>

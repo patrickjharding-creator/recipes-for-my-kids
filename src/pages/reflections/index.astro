@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentCard from '../../components/ContentCard.astro';
+import { getCollection } from 'astro:content';
+
+const reflections = (await getCollection('reflection', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Reflections">
+  <div class="index-page">
+    <div class="container">
+      <h1 class="index-page__title">Reflections</h1>
+      <p class="index-page__description">Thoughts on life, parenting and the things that matter.</p>
+      <div class="index-grid">
+        {reflections.map(reflection => (
+          <ContentCard
+            title={reflection.data.title}
+            href={`/reflections/${reflection.slug}/`}
+            date={reflection.data.date}
+            type="reflection"
+            heroImage={reflection.data.heroImage}
+            people={reflection.data.people}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.index-page { padding-block: var(--space-16); }
+.index-page__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-4xl);
+  font-weight: normal;
+  margin-bottom: var(--space-3);
+}
+.index-page__description {
+  color: var(--colour-text-secondary);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-12);
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+</style>

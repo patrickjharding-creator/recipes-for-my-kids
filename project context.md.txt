@@ -1,0 +1,511 @@
+# Project Context: Food, Life & Memory Website
+
+## Purpose
+
+This project is a personal website designed to preserve and share memories of life through the vehicle of food.
+
+The primary purpose is not to create a recipe website. Recipes are the entry point into stories about family, experiences, places, relationships and moments in time.
+
+The website should become a living record of:
+
+- meals cooked
+- recipes developed and refined
+- memories associated with food
+- family experiences
+- reflections on life
+
+The intended long-term audience is my family, particularly my children.
+
+The website should feel personal, warm and timeless.
+
+---
+
+# Core Philosophy
+
+## Food is the vehicle. Life is the subject.
+
+A recipe without context is just instructions.
+
+The valuable content is:
+
+- why this meal mattered
+- who it was shared with
+- what was happening at the time
+- what memories it represents
+
+The website should prioritise story over recipe.
+
+---
+
+# Family Context
+
+Important people:
+
+- Pam — my wife
+- Penny — my daughter, born 2021
+- Pippa — my daughter, born 2025
+
+These people should be represented through metadata so content can be browsed by person.
+
+Examples:
+
+- Meals involving Penny
+- Memories involving Pippa
+- Recipes made for Pam
+
+---
+
+# Content Model
+
+The website should have minimal content types.
+
+Avoid unnecessary complexity.
+
+## Recipe
+
+A cooking-focused entry.
+
+Contains:
+
+- story
+- ingredients
+- method
+- notes
+- images
+- metadata
+
+The narrative should be clearly separated from the recipe.
+
+---
+
+## Story
+
+A memory or experience involving food.
+
+Examples:
+
+- a meal shared
+- a holiday memory
+- learning a cooking skill
+- a family moment
+
+A story may not contain a formal recipe.
+
+---
+
+## Reflection
+
+Personal thoughts about:
+
+- life
+- parenting
+- relationships
+- experiences
+- lessons learned
+
+Food may be present but is not required.
+
+---
+
+## Collection
+
+Curated groups of content.
+
+Examples:
+
+- Favourite family dinners
+- Christmas recipes
+- Meals the kids love
+
+---
+
+# Content Principles
+
+## Content must be independent of presentation
+
+Content should contain meaning, not formatting.
+
+Never embed HTML, CSS or layout instructions inside content.
+
+---
+
+# Design Requirements
+
+The website should feel like a personal magazine rather than a traditional recipe application.
+
+The experience should prioritise:
+
+- storytelling
+- photography
+- warmth
+- simplicity
+- readability
+- longevity
+
+The website should not feel like:
+
+- a commercial recipe website
+- a food blog optimised for search traffic
+- a content management system
+- a social media feed
+
+The design should create the feeling of browsing someone's life through the lens of food.
+
+---
+
+# User Experience Principles
+
+## Story first
+
+The narrative context is more important than the recipe itself.
+
+A page should answer:
+
+- What is this?
+- Why does it matter?
+- What memory does it represent?
+
+The recipe provides practical value, but the story provides uniqueness.
+
+---
+
+## Simple browsing
+
+Users should be able to discover content through:
+
+- recent entries
+- recipes
+- stories
+- reflections
+- collections
+- people
+- places
+- tags
+
+Navigation should remain simple.
+
+Avoid excessive categorisation.
+
+---
+
+## Photography-led design
+
+Images are a central part of the experience.
+
+The design should:
+
+- display photos prominently
+- support high-quality mobile images
+- provide attractive galleries
+- optimise images automatically
+- avoid clutter
+
+Photos should feel like part of the story, not decoration.
+
+---
+
+## Mobile-first
+
+Content creation will primarily happen through:
+
+- iPhone photos
+- voice notes
+- mobile review
+
+The website should be:
+
+- responsive
+- fast
+- easy to read on phones
+- optimised for touch interaction
+
+---
+
+# Experience Layer
+
+The content layer and experience layer must remain completely separate.
+
+The website should be designed so that:
+
+- typography can change globally
+- colours can change globally
+- layouts can change globally
+- navigation can change globally
+- components can evolve
+
+without modifying underlying content.
+
+---
+
+## Component-based design
+
+Use reusable components.
+
+Examples:
+
+
+RecipePage
+StoryPage
+ReflectionPage
+CollectionPage
+
+HeroImage
+StorySection
+RecipeSection
+IngredientsList
+MethodSteps
+PhotoGallery
+MetadataDisplay
+
+
+Pages should be assembled from components.
+
+Avoid page-specific HTML.
+
+---
+
+## Design system
+
+All styling decisions should be centralised.
+
+Examples:
+styles/
+
+typography.css
+colours.css
+spacing.css
+components.css
+
+
+Avoid inline styling.
+
+Avoid content-specific styling.
+
+---
+
+# Content Creation Workflow
+
+The preferred workflow is:
+Capture moment
+|
+v
+Photos from iPhone
+
+  +
+  
+
+Voice note describing the story
+
+  |
+
+  v
+
+AI-assisted transformation
+
+  |
+
+  v
+
+Structured content entry
+
+  |
+
+  v
+
+Human review
+
+  |
+
+  v
+
+Published website
+
+---
+
+# AI Assistance Principles
+
+AI should assist with:
+
+- transcription
+- editing
+- structuring
+- metadata generation
+- formatting
+
+AI should not replace the author's voice.
+
+The final content should feel authentic and personal.
+
+Avoid:
+
+- generic food-blog language
+- excessive optimisation
+- artificial storytelling
+
+---
+
+# Content Writing Principles
+
+Writing style should be:
+
+- first person
+- conversational
+- reflective
+- authentic
+- concise
+
+Prefer:
+
+- specific memories
+- personal observations
+- details about people and places
+
+Avoid:
+
+- generic descriptions
+- overly polished marketing language
+- unnecessary explanation
+
+The goal is preservation, not optimisation.
+
+---
+
+# Technical Requirements
+
+The initial implementation should prioritise simplicity.
+
+Required capabilities:
+
+## Content management
+
+Ability to create:
+
+- recipes
+- stories
+- reflections
+- collections
+
+using Markdown files.
+
+---
+
+## Image handling
+
+Support:
+
+- uploading images
+- image optimisation
+- responsive images
+- galleries
+
+Original images should remain separate from generated website assets.
+
+---
+
+## Search
+
+Provide search across:
+
+- titles
+- content
+- ingredients
+- people
+- places
+- tags
+
+Search should not require a database.
+
+---
+
+## Deployment
+
+The site should be deployable cheaply using AWS.
+
+Preferred approach:
+
+GitHub
+|
+v
+Static site generation
+|
+v
+AWS S3
+|
+v
+CloudFront CDN
+
+
+---
+
+# Initial Build Scope
+
+The first version should focus on creating the foundation.
+
+Required:
+
+- Astro project setup
+- Content collections
+- Markdown rendering
+- Recipe template
+- Story template
+- Reflection template
+- Collection template
+- Image support
+- Metadata handling
+- Responsive design
+- Search
+- AWS deployment pipeline
+
+Do not build initially:
+
+- user accounts
+- complex permissions
+- database-backed content management
+- social features
+- comments
+- analytics systems
+- advanced recommendation engines
+
+---
+
+# Development Principles
+
+Optimise for:
+
+## Longevity over novelty
+
+Choose technologies likely to remain understandable and maintainable.
+
+---
+
+## Simplicity over capability
+
+Avoid adding systems until they solve a real problem.
+
+---
+
+## Content over technology
+
+The quality and consistency of the archive matters more than technical sophistication.
+
+---
+
+## Iterative improvement
+
+The site should support years of incremental growth.
+
+The first version does not need every possible feature.
+
+---
+
+# Definition of Success
+
+The project is successful if:
+
+- adding a new memory is easy
+- the content feels personal
+- the website remains inexpensive to operate
+- the design can evolve without rewriting content
+- the archive remains readable many years into the future
+
+The technology should disappear behind the experience.

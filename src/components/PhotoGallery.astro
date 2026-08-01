@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+  alt?: string;
+}
+
+const { images, alt = 'Photo' } = Astro.props;
+---
+
+{images.length > 0 && (
+  <section class="gallery">
+    <div class={`gallery__grid gallery__grid--${Math.min(images.length, 3)}`}>
+      {images.map((image, i) => (
+        <figure class="gallery__item">
+          <Image
+            src={image}
+            alt={`${alt} ${i + 1}`}
+            class="gallery__image"
+            widths={[400, 800]}
+            sizes="(max-width: 640px) 100vw, 50vw"
+          />
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+.gallery { margin-block: var(--space-10); }
+
+.gallery__grid {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gallery__grid--1 { grid-template-columns: 1fr; }
+.gallery__grid--2 { grid-template-columns: repeat(2, 1fr); }
+.gallery__grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+.gallery__item { overflow: hidden; border-radius: var(--radius-sm); background: var(--colour-border); }
+
+.gallery__image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery__item:hover .gallery__image { transform: scale(1.03); }
+
+@media (max-width: 640px) {
+  .gallery__grid--2,
+  .gallery__grid--3 { grid-template-columns: 1fr; }
+  .gallery__image { height: 240px; }
+}
+</style>
