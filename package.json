@@ -6,9 +6,11 @@
     "dev": "astro dev",
     "build": "astro build && npx pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "process-inbox": "node --env-file=.env scripts/process-inbox.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
     "astro": "^4.16.0"
   },
   "devDependencies": {

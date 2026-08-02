@@ -5,3 +5,5 @@ dist/
 !.env.example
 .DS_Store
 .astro/
+_inbox/*
+!_inbox/.gitkeep
