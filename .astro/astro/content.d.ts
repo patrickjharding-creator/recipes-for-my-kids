@@ -148,57 +148,40 @@ declare module 'astro:content' {
   data: InferEntrySchema<"collection">;
   render(): Render[".md"];
 }>;
-"recipe": Record<string, {
-  id: string;
-  slug: string;
+"recipe": {
+"spaghetti-bolognese/index.md": {
+	id: "spaghetti-bolognese/index.md";
+  slug: "spaghetti-bolognese";
   body: string;
   collection: "recipe";
-  data: InferEntrySchema<"recipe">;
-  render(): Render[".md"];
-}>;
-"recipes": {
+  data: InferEntrySchema<"recipe">
+} & { render(): Render[".md"] };
 "sunday-roast-chicken.md": {
 	id: "sunday-roast-chicken.md";
   slug: "sunday-roast-chicken";
   body: string;
-  collection: "recipes";
-  data: any
+  collection: "recipe";
+  data: InferEntrySchema<"recipe">
 } & { render(): Render[".md"] };
 };
-"reflection": Record<string, {
-  id: string;
-  slug: string;
-  body: string;
-  collection: "reflection";
-  data: InferEntrySchema<"reflection">;
-  render(): Render[".md"];
-}>;
-"reflections": {
+"reflection": {
 "why-i-cook.md": {
 	id: "why-i-cook.md";
   slug: "why-i-cook";
   body: string;
-  collection: "reflections";
-  data: any
+  collection: "reflection";
+  data: InferEntrySchema<"reflection">
 } & { render(): Render[".md"] };
 };
-"stories": {
+"story": {
 "pennys-first-pancakes.md": {
 	id: "pennys-first-pancakes.md";
   slug: "pennys-first-pancakes";
   body: string;
-  collection: "stories";
-  data: any
+  collection: "story";
+  data: InferEntrySchema<"story">
 } & { render(): Render[".md"] };
 };
-"story": Record<string, {
-  id: string;
-  slug: string;
-  body: string;
-  collection: "story";
-  data: InferEntrySchema<"story">;
-  render(): Render[".md"];
-}>;
 
 	};
 
