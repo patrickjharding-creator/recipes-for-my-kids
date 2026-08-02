@@ -93,6 +93,9 @@ method:
   - "Step one."
   - "Step two."
 notes: "Optional notes."
+tips:
+  - "Cooking tip one."
+  - "Cooking tip two."
 draft: false
 ---
 

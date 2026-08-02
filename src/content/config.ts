@@ -22,6 +22,7 @@ const recipe = defineCollection({
     })).default([]),
     method: z.array(z.string()).default([]),
     notes: z.string().optional(),
+    tips: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

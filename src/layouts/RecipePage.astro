@@ -6,6 +6,7 @@ import StorySection from '../components/StorySection.astro';
 import IngredientsList from '../components/IngredientsList.astro';
 import MethodSteps from '../components/MethodSteps.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
+import CookingTips from '../components/CookingTips.astro';
 
 interface IngredientGroup { group?: string; items: string[]; }
 
@@ -24,9 +25,10 @@ interface Props {
   ingredients: IngredientGroup[];
   method: string[];
   notes?: string;
+  tips?: string[];
 }
 
-const { title, date, story, people, place, tags, heroImage, images = [], servings, prepTime, cookTime, ingredients, method, notes } = Astro.props;
+const { title, date, story, people, place, tags, heroImage, images = [], servings, prepTime, cookTime, ingredients, method, notes, tips = [] } = Astro.props;
 ---
 
 <BaseLayout title={title} description={story}>
@@ -57,6 +59,7 @@ const { title, date, story, people, place, tags, heroImage, images = [], serving
       <div class="recipe-page__recipe">
         <IngredientsList ingredients={ingredients} />
         <MethodSteps steps={method} notes={notes} />
+        <CookingTips tips={tips} />
       </div>
     </div>
   </div>
