@@ -157,7 +157,7 @@ ${rawText}
 
   const { contentType, slug, markdown } = result;
   const kebabSlug = toKebabCase(slug || txtBasename);
-  const contentTypeDir = { recipe: 'recipes', story: 'stories', reflection: 'reflections' }[contentType];
+  const contentTypeDir = { recipe: 'recipe', story: 'story', reflection: 'reflection' }[contentType];
 
   if (!contentTypeDir) throw new Error(`Unknown content type: ${contentType}`);
 
