@@ -1,12 +1,12 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import HeroImage from '../components/HeroImage.astro';
 import MetadataDisplay from '../components/MetadataDisplay.astro';
 import StorySection from '../components/StorySection.astro';
 import IngredientsList from '../components/IngredientsList.astro';
 import MethodSteps from '../components/MethodSteps.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import CookingTips from '../components/CookingTips.astro';
+import { Image } from 'astro:assets';
 
 interface IngredientGroup { group?: string; items: string[]; }
 
@@ -32,12 +32,14 @@ const { title, date, story, people, place, tags, heroImage, images = [], serving
 ---
 
 <BaseLayout title={title} description={story}>
-  {heroImage && <HeroImage src={heroImage} alt={title} title={title} />}
+  <div class="recipe-banner">
+    <div class="container--narrow">
+      <h1 class="recipe-banner__title">{title}</h1>
+    </div>
+  </div>
 
   <div class="recipe-page">
     <div class="container--narrow">
-      {!heroImage && <h1 class="recipe-page__title">{title}</h1>}
-
       <MetadataDisplay
         date={date}
         people={people}
@@ -49,6 +51,12 @@ const { title, date, story, people, place, tags, heroImage, images = [], serving
       />
 
       <StorySection story={story} />
+
+      {heroImage && (
+        <figure class="recipe-page__photo">
+          <Image src={heroImage} alt={title} class="recipe-page__photo-img" widths={[800, 1200, 1600]} sizes="(max-width: 720px) 100vw, 720px" />
+        </figure>
+      )}
 
       <div class="recipe-page__content prose">
         <slot />
@@ -66,14 +74,28 @@ const { title, date, story, people, place, tags, heroImage, images = [], serving
 </BaseLayout>
 
 <style>
-.recipe-page { padding-block: var(--space-12); }
-.recipe-page__title {
+.recipe-banner {
+  background: var(--colour-surface);
+  border-bottom: 1px solid var(--colour-border);
+  padding-block: var(--space-12) var(--space-10);
+}
+.recipe-banner__title {
   font-family: var(--font-serif);
-  font-size: var(--text-4xl);
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
   font-weight: normal;
   letter-spacing: var(--tracking-tight);
   line-height: var(--leading-tight);
-  margin-bottom: var(--space-6);
+}
+.recipe-page { padding-block: var(--space-12); }
+.recipe-page__photo {
+  margin-block: var(--space-10);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.recipe-page__photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 .recipe-page__content { margin-block: var(--space-10); }
 .recipe-page__recipe { margin-top: var(--space-12); }
