@@ -13,7 +13,7 @@ tags:
   - Italian
   - family cooking
   - Penny and Patrick
-servings: 4-5
+servings: 4
 prepTime: 40
 cookTime: 0
 draft: false
